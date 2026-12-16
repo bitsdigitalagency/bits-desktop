@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:" />
+<title>BITS Corporate</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #0d1117; color: #e6edf3; -webkit-user-select: none;
+  }
+  .card { text-align: center; max-width: 360px; padding: 32px; }
+  .dot { width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 18px;
+         background: linear-gradient(135deg, #00ac9d, #0bb981); }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { color: #9aa4ae; line-height: 1.5; margin: 0 0 22px; }
+  button { background: #00ac9d; color: #fff; border: 0; border-radius: 10px;
+           padding: 10px 22px; font: inherit; font-weight: 600; cursor: pointer; }
+  button:hover { filter: brightness(1.08); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="dot"></div>
+    <h1>Can't reach BITS Corporate</h1>
+    <p>Check your internet connection. We'll try again automatically.</p>
+    <button id="retry">Try again</button>
+  </div>
+<script>
+  const url = new URLSearchParams(location.search).get('retry');
+  const retry = () => window.bitsDesktop && window.bitsDesktop.retry(url);
+  document.getElementById('retry').onclick = retry;
+  window.addEventListener('online', retry);
+  setInterval(() => navigator.onLine && retry(), 15000);
+</script>
+</body>
+</html>

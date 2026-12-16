@@ -1,0 +1,55 @@
+{
+  "name": "bits-corporate-desktop",
+  "productName": "BITS Corporate",
+  "version": "1.0.0",
+  "description": "BITS Corporate for Mac and Windows",
+  "author": "BITS S.A.R.L. <bassel@bitsdigitalagency.com>",
+  "homepage": "https://bitscorporate.com",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "BITS_APP_URL=http://localhost:5173 electron .",
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/routing.js && node --test test/routing.test.js",
+    "dist:mac": "electron-builder --mac --universal",
+    "dist:mac:unsigned": "CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac --universal -c.mac.notarize=false",
+    "dist:win": "electron-builder --win",
+    "release": "electron-builder --mac --universal --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^45.8.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.bitscorporate.desktop",
+    "productName": "BITS Corporate",
+    "copyright": "© BITS S.A.R.L.",
+    "directories": { "buildResources": "build", "output": "dist" },
+    "files": ["src/**/*", "package.json"],
+    "protocols": [{ "name": "BITS Corporate", "schemes": ["bits"] }],
+    "mac": {
+      "category": "public.app-category.business",
+      "icon": "build/icon.png",
+      "target": [{ "target": "dmg" }, { "target": "zip" }],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "notarize": true
+    },
+    "dmg": { "title": "BITS Corporate", "artifactName": "BITS-Corporate-${version}.dmg" },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "artifactName": "BITS-Corporate-Setup-${version}.exe"
+    },
+    "nsis": { "oneClick": true, "perMachine": false },
+    "publish": [
+      { "provider": "github", "owner": "bitsdigitalagency", "repo": "bits-desktop", "releaseType": "release" }
+    ]
+  }
+}
