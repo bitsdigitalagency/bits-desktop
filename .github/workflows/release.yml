@@ -33,6 +33,9 @@ jobs:
             npx electron-builder --mac --universal --publish always
           else
             echo "::warning::No signing certificate — publishing an UNSIGNED build (auto-update won't work on macOS until it is signed)."
+            # Empty secrets arrive as empty strings; electron-builder reads an empty
+            # CSC_LINK as "the current folder" and fails, so drop them entirely.
+            unset CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID
             CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac --universal -c.mac.notarize=false --publish always
           fi
 
